@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simbha Cleaning Products</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-yellow-50">
+    <!-- Infinite Scrolling Feature Section -->
+    <section class="scroll-container py-1 h-10">
+        <div class="scroll-content">
+            <!-- List of features (repeated twice for infinite effect) -->
+            <div class="flex items-center space-x-16 px-8 text-lg font-medium text-gray-200">
+                <span>🧼 Eco-Friendly Cleaning</span>
+                <span>⏰ 24/7 Support</span>
+                <span>👨‍🔧 Trained Professionals</span>
+                <span>💧 Deep Sanitization</span>
+                <span>🏠 Home & Office Service</span>
+                <span>🚐 Free Pickup & Drop</span>
+                <span>⭐ 5-Star Rated Service</span>
+            </div>
+
+            <!-- Duplicate for seamless looping -->
+            <div class="flex items-center space-x-16 px-8 text-lg font-medium text-gray-200">
+                <span>🧼 Eco-Friendly Cleaning</span>
+                <span>⏰ 24/7 Support</span>
+                <span>👨‍🔧 Trained Professionals</span>
+                <span>💧 Deep Sanitization</span>
+                <span>🏠 Home & Office Service</span>
+                <span>🚐 Free Pickup & Drop</span>
+                <span>⭐ 5-Star Rated Service</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- NAVBAR -->
+    <nav class="flex items-center justify-between px-4 py-8 md:px-16  shadow-sm   left-0 right-0 z-20 bg-white">
+        <!-- Left: Menu icon (mobile only) -->
+        <button id="menuBtn" class="md:hidden text-2xl focus:outline-none">
+            ☰
+        </button>
+
+        <!-- Logo -->
+        <div class="flex items-center">
+            <img src="" alt="Logo" class="w-8 h-8 " />
+        </div>
+
+        <!-- Middle: Nav links (hidden on mobile) -->
+        <ul class="hidden md:flex items-center space-x-8 lg:space-x-12 font-medium text-gray-700">
+            <li><a href="#" class="hover:text-blue-600">Home</a></li>
+            <li><a href="#" class="hover:text-blue-600">Services</a></li>
+            <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+            <li><a href="#" class="hover:text-blue-600">About</a></li>
+            <li><a href="#" class="hover:text-blue-600">Contact</a></li>
+        </ul>
+
+        <!-- Right: Search + Cart -->
+        <div class="flex items-center space-x-4">
+            <!-- Search bar (visible on mobile) -->
+            <div id="searchBar" class="relative hidden md:block">
+                <input type="text" placeholder="Search..."
+                    class="border rounded-xl px-4 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+            <!-- Search icon (tablet and up) -->
+            <button id="searchToggle" class="hidden md:block text-xl focus:outline-none">
+                🔍
+            </button>
+            <!-- Search bar (mobile) -->
+            <div class="md:hidden">
+                <input type="text" placeholder="Search..."
+                    class="border rounded-full px-3 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+            <!-- Cart icon -->
+            <button id="cartBtn" class="text-2xl relative focus:outline-none">
+                🛒
+            </button>
+            <button class="text-2xl relative focus:outline-none">
+                👤
+            </button>
+        </div>
+    </nav>
+
+    <!-- Left Slide Panel (Menu) -->
+    <div id="sidePanel" class="fixed top-0 left-0 w-64 h-full bg-white shadow-lg z-40 hidden">
+        <div class="p-4">
+            <button id="closeMenu" class="text-xl font-bold mb-4">✖</button>
+            <ul class="space-y-4 font-medium text-gray-700">
+                <li><a href="#" class="block hover:text-blue-600">Home</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Categories</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Offers</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Blogs</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Contact</a></li>
+                <li><a href="#" class="block hover:text-blue-600"><button
+                            class="p-2 border border-gray-700 w-full hover:bg-gray-900 hover:text-gray-200">Sign
+                            In</button></a></li>
+
+            </ul>
+        </div>
+    </div>
+
+
+
+    <!-- Right Slide Panel (Cart) -->
+    <!-- <div id="cartPanel" class="fixed top-0 right-0 w-72 h-full bg-white shadow-lg z-40 hidden">
+        <div class="p-4">
+            <button id="closeCart" class="text-xl font-bold mb-4">✖</button>
+            <p class="text-gray-600">Your cart is empty.</p>
+        </div>
+
+        <section class="fixed top-0 right-0 w-full sm:w-[400px] h-full bg-white shadow-2xl p-6 overflow-y-auto z-50">
+            <button id="closeCart" class="text-xl font-bold mb-4">✖</button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Cart</h2>
+
+            <div id="cart-items" class="space-y-5">
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/60" alt="Product"
+                            class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <h3 class="text-gray-800 font-semibold text-sm">Cold Pressed Mustard Oil (500ml)</h3>
+                            <div class="flex items-center border rounded-xl mt-2 overflow-hidden text-sm">
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="decrement">−</button>
+                                <span class="px-3 qty">1</span>
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="increment">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-semibold text-sm item-price" data-price="150">₹150</p>
+                </div>
+
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/60" alt="Product"
+                            class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <h3 class="text-gray-800 font-semibold text-sm">Cold Pressed Mustard Oil (1L)</h3>
+                            <div class="flex items-center border rounded-xl mt-2 overflow-hidden text-sm">
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="decrement">−</button>
+                                <span class="px-3 qty">2</span>
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="increment">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-semibold text-sm item-price" data-price="280">₹560</p>
+                </div>
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/60" alt="Product"
+                            class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <h3 class="text-gray-800 font-semibold text-sm">Cold Pressed Mustard Oil (5L)</h3>
+                            <div class="flex items-center border rounded-xl mt-2 overflow-hidden text-sm">
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="decrement">−</button>
+                                <span class="px-3 qty">1</span>
+                                <button class="px-3 py-1 font-bold text-gray-600 counter-btn"
+                                    data-action="increment">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-semibold text-sm item-price" data-price="1200">₹1200</p>
+                </div>
+            </div>
+
+            <div class="mt-6 border-t pt-5">
+                <div class="flex justify-between text-lg font-semibold mb-4">
+                    <span>Total:</span>
+                    <span id="total-price">₹1910</span>
+                </div>
+                <button id="pay-btn"
+                    class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 rounded-xl flex justify-center items-center gap-2 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                    🔒 Pay ₹1910 Securely
+                </button>
+            </div>
+
+        </section>
+
+        <script>
+            const counters = document.querySelectorAll(".counter-btn");
+            const updateTotal = () => {
+                let total = 0;
+                document.querySelectorAll(".item-price").forEach((priceElem, i) => {
+                    const pricePerItem = parseInt(priceElem.dataset.price);
+                    const qty = parseInt(document.querySelectorAll(".qty")[i].innerText);
+                    const subtotal = pricePerItem * qty;
+                    priceElem.innerText = `₹${subtotal}`;
+                    total += subtotal;
+                });
+                document.getElementById("total-price").innerText = `₹${total}`;
+                document.getElementById("pay-btn").innerHTML = `🔒 Pay ₹${total} Securely`;
+            };
+
+            counters.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const qtyElem = btn.parentElement.querySelector(".qty");
+                    let qty = parseInt(qtyElem.innerText);
+                    if (btn.dataset.action === "increment") qty++;
+                    else if (btn.dataset.action === "decrement" && qty > 1) qty--;
+                    qtyElem.innerText = qty;
+                    updateTotal();
+                });
+            });
+
+            updateTotal();
+
+        </script>
+
+
+    </div> -->
+
+
+    <!-- Categories Section -->
+    <section class="py-10 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-semibold text-center mb-8 text-gray-800">Our Cleaning Categories</h2>
+
+            <div class="flex flex-wrap justify-center gap-8">
+                <!-- Category Item -->
+                <a href="#" class="group flex flex-col items-center w-28 sm:w-32 transition-transform">
+                    <img src="" alt="Home Cleaning"
+                        class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md transform transition-transform duration-300 group-hover:scale-110 group-hover:brightness-110" />
+                    <p
+                        class="mt-3 text-sm sm:text-base font-medium text-gray-700 text-center group-hover:text-blue-600 transition-colors duration-300">
+                        Home Cleaning
+                    </p>
+                </a>
+
+                <a href="#" class="group flex flex-col items-center w-28 sm:w-32 transition-transform">
+                    <img src="" alt="Office Cleaning"
+                        class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md transform transition-transform duration-300 group-hover:scale-110 group-hover:brightness-110" />
+                    <p
+                        class="mt-3 text-sm sm:text-base font-medium text-gray-700 text-center group-hover:text-blue-600 transition-colors duration-300">
+                        Office Cleaning
+                    </p>
+                </a>
+
+                <a href="#" class="group flex flex-col items-center w-28 sm:w-32 transition-transform">
+                    <img src="" alt="Car Wash"
+                        class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md transform transition-transform duration-300 group-hover:scale-110 group-hover:brightness-110" />
+                    <p
+                        class="mt-3 text-sm sm:text-base font-medium text-gray-700 text-center group-hover:text-blue-600 transition-colors duration-300">
+                        Car Wash
+                    </p>
+                </a>
+
+                <a href="#" class="group flex flex-col items-center w-28 sm:w-32 transition-transform">
+                    <img src="" alt="Carpet Cleaning"
+                        class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md transform transition-transform duration-300 group-hover:scale-110 group-hover:brightness-110" />
+                    <p
+                        class="mt-3 text-sm sm:text-base font-medium text-gray-700 text-center group-hover:text-blue-600 transition-colors duration-300">
+                        Carpet Cleaning
+                    </p>
+                </a>
+
+                <a href="#" class="group flex flex-col items-center w-28 sm:w-32 transition-transform">
+                    <img src="" alt="Glass Cleaning"
+                        class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md transform transition-transform duration-300 group-hover:scale-110 group-hover:brightness-110" />
+                    <p
+                        class="mt-3 text-sm sm:text-base font-medium text-gray-700 text-center group-hover:text-blue-600 transition-colors duration-300">
+                        Glass Cleaning
+                    </p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Hero Section -->
+    <section class="w-full">
+        <div class="relative w-full h-[60vh] sm:h-[70vh] md:h-[80vh] overflow-hidden">
+            <img src="" alt="Cleaning Service Hero" class="w-full h-full object-cover object-center" />
+            <!-- Optional overlay for dark tint (remove if not needed) -->
+            <!-- <div class="absolute inset-0 bg-black/30"></div> -->
+        </div>
+    </section>
+
+
+    <!-- Products Grid (4 independent product cards) -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8 text-center">Our Products</h2>
+
+            <div class="w-full  py-8">
+                <!-- Sort & Filter Bar -->
+                <div class="flex justify-between bg-white p-4 rounded shadow">
+                    <button id="sortBtn"
+                        class="px-8 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Sort</button>
+                    <button id="filterBtn"
+                        class="px-8 py-2 bg-green-500 text-white rounded hover:bg-green-600">Filter</button>
+                </div>
+
+                <!-- Panels -->
+                <div id="sortPanel" class="mt-2 p-4 bg-white rounded shadow hidden">
+                    <p class="font-semibold mb-2">Sort Options:</p>
+                    <ul class="space-y-1">
+                        <li><button class="w-full text-left hover:text-blue-500">Price: Low to High</button></li>
+                        <li><button class="w-full text-left hover:text-blue-500">Price: High to Low</button></li>
+                        <li><button class="w-full text-left hover:text-blue-500">Newest First</button></li>
+                    </ul>
+                </div>
+
+                <div id="filterPanel" class="mt-2 p-4 bg-white rounded shadow hidden">
+                    <p class="font-semibold mb-2">Filter Options:</p>
+                    <ul class="space-y-1">
+                        <li><label><input type="checkbox" class="mr-2">Category 1</label></li>
+                        <li><label><input type="checkbox" class="mr-2">Category 2</label></li>
+                        <li><label><input type="checkbox" class="mr-2">Category 3</label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
+
+                <!-- ===== Product Card 1 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <!-- Image area -->
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <!-- Thumbnails -->
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="p-5 border-t border-gray-100"
+                        data-base-title="Hand Wash – Natural & Skin-Friendly – Lavender">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">202 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            <!-- JS will set variant inited title -->
+                            Hand Wash – Natural & Skin-Friendly – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 345</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 690</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <!-- Variant Buttons -->
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="345" data-old="Rs. 690" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="645" data-old="Rs. 1290" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="199" data-old="Rs. 399" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <!-- Add to cart -->
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== Product Card 2 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Surface Cleaner – Citrus Fresh">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">128 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Surface Cleaner – Citrus Fresh – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 499</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 999</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="499" data-old="Rs. 999" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="899" data-old="Rs. 1799" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="259" data-old="Rs. 519" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== Product Card 3 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Floor Care – Mango Breeze">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">78 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Floor Care – Mango Breeze – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 299</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 599</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="299" data-old="Rs. 599" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="549" data-old="Rs. 1098" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="149" data-old="Rs. 299" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== Product Card 4 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Disinfectant – Pure Guard">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">320 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Disinfectant – Pure Guard – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 899</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 1799</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="899" data-old="Rs. 1799" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="1599" data-old="Rs. 3198" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="449" data-old="Rs. 898" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- ===== Product Card 4 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Disinfectant – Pure Guard">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">320 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Disinfectant – Pure Guard – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 899</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 1799</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="899" data-old="Rs. 1799" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="1599" data-old="Rs. 3198" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="449" data-old="Rs. 898" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <!-- ===== Product Card 4 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Disinfectant – Pure Guard">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">320 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Disinfectant – Pure Guard – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 899</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 1799</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="899" data-old="Rs. 1799" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="1599" data-old="Rs. 3198" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="449" data-old="Rs. 898" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- ===== Product Card 4 ===== -->
+                <div class="product-card bg-white rounded-2xl shadow-md hover:shadow-lg transition overflow-hidden">
+                    <div class="p-4">
+                        <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                            <img class="main-img w-full h-64 object-cover transition-opacity duration-300 bg-gray-100"
+                                src="" alt="Product image" />
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-4">
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb1" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb2" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb3" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb4" />
+                            <img class="thumb w-14 h-14 object-cover rounded-lg border-2 border-transparent cursor-pointer bg-gray-100"
+                                src="" data-full="" alt="thumb5" />
+                        </div>
+                    </div>
+
+                    <div class="p-5 border-t border-gray-100" data-base-title="Disinfectant – Pure Guard">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-green-500 text-lg">★★★★☆</span>
+                            <p class="text-gray-600 text-sm">320 reviews</p>
+                        </div>
+
+                        <h3 class="product-title text-gray-800 font-semibold leading-snug mb-2">
+                            Disinfectant – Pure Guard – 2 Litres
+                        </h3>
+
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="current-price text-lg font-bold text-gray-900">Rs. 899</p>
+                            <p class="old-price text-gray-400 line-through text-sm">Rs. 1799</p>
+                            <p class="discount text-green-600 font-semibold text-sm">50% off</p>
+                        </div>
+
+                        <div class="flex gap-2 mb-5">
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="899" data-old="Rs. 1799" data-discount="50% off" data-title="2 Litres">
+                                2 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="1599" data-old="Rs. 3198" data-discount="50% off" data-title="5 Litres">
+                                5 Litres
+                            </button>
+                            <button class="variant-btn px-3 py-1 rounded-full border text-sm font-medium transition-all"
+                                data-price="449" data-old="Rs. 898" data-discount="50% off" data-title="500 ml">
+                                500 ml
+                            </button>
+                        </div>
+
+                        <button
+                            class="w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-semibold text-center text-gray-800 mb-10">
+                Have Questions? We've Got Answers!
+            </h2>
+
+            <div class="space-y-4">
+                <!-- FAQ Item -->
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>What services does your cleaning company provide?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        We offer home, office, and commercial cleaning, along with deep sanitization, carpet, and
+                        glass
+                        cleaning services. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you bring your own cleaning supplies?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes, our team arrives fully equipped with all professional-grade cleaning tools and
+                        eco-friendly
+                        products. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>How can I schedule a cleaning appointment?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        You can easily book through our website or mobile app. Simply select your service, date, and
+                        time that fits you best. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Are your cleaners trained and background checked?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Absolutely. Every member of our team undergoes thorough background verification and
+                        professional
+                        cleaning training. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you offer recurring cleaning plans?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes! We provide flexible recurring plans (weekly, bi-weekly, monthly) at discounted rates
+                        for
+                        regular clients. <br> <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Banner Section -->
+    <section class="py-10 bg-white">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12">
+
+            <!-- Left: Text -->
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 text-center md:text-left">
+                We are available on
+            </h2>
+
+            <!-- Right: Platform Logos -->
+            <div class="flex flex-wrap justify-center md:justify-end items-center gap-6">
+                <img src="" alt="Amazon"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Flipkart"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Swiggy"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Zomato"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="JustDial"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Platform Features Section -->
+    <section class="py-14 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-800 mb-10">
+                Why Choose Us
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Feature Card 1 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Pan India Delivery" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Pan India Delivery</h3>
+                    <p class="text-gray-600 text-sm">
+                        We provide reliable delivery across all major cities and towns in India.
+                    </p>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Trusted Professionals" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Trusted Professionals</h3>
+                    <p class="text-gray-600 text-sm">
+                        Our team consists of trained and verified professionals ensuring quality service.
+                    </p>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Affordable Pricing" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-600 text-sm">
+                        Enjoy top-notch cleaning services at budget-friendly rates without compromise.
+                    </p>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="24/7 Support" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600 text-sm">
+                        Our support team is always available to assist you whenever you need help.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Logo / About -->
+            <div>
+                <h2 class="text-2xl font-bold text-white mb-4">CleanEase</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Your trusted partner for all professional cleaning needs — from homes to offices,
+                    we ensure a spotless environment every time.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Follow Us</h3>
+                <div class="flex flex-col space-x-5">
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f text-xl">Facebook</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl">Instagram</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl">Twitter</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-linkedin-in text-xl">Linked IN</i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Text -->
+        <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
+            © 2025 Copyright line. All rights reserved.
+        </div>
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

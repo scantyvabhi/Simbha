@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simbha Cleaning Products</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-yellow-50">
+    <!-- Infinite Scrolling Feature Section -->
+    <section class="scroll-container py-1 h-10">
+        <div class="scroll-content">
+            <!-- List of features (repeated twice for infinite effect) -->
+            <div class="flex items-center space-x-16 px-8 text-lg font-medium text-gray-200">
+                <span>🧼 Eco-Friendly Cleaning</span>
+                <span>⏰ 24/7 Support</span>
+                <span>👨‍🔧 Trained Professionals</span>
+                <span>💧 Deep Sanitization</span>
+                <span>🏠 Home & Office Service</span>
+                <span>🚐 Free Pickup & Drop</span>
+                <span>⭐ 5-Star Rated Service</span>
+            </div>
+
+            <!-- Duplicate for seamless looping -->
+            <div class="flex items-center space-x-16 px-8 text-lg font-medium text-gray-200">
+                <span>🧼 Eco-Friendly Cleaning</span>
+                <span>⏰ 24/7 Support</span>
+                <span>👨‍🔧 Trained Professionals</span>
+                <span>💧 Deep Sanitization</span>
+                <span>🏠 Home & Office Service</span>
+                <span>🚐 Free Pickup & Drop</span>
+                <span>⭐ 5-Star Rated Service</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVBAR -->
+    <nav class="flex items-center justify-between px-4 py-8 md:px-16  shadow-sm   left-0 right-0 z-20 bg-white">
+        <!-- Left: Menu icon (mobile only) -->
+        <button id="menuBtn" class="md:hidden text-2xl focus:outline-none">
+            ☰
+        </button>
+
+        <!-- Logo -->
+        <div class="flex items-center">
+            <img src="" alt="Logo" class="w-8 h-8 " />
+        </div>
+
+        <!-- Middle: Nav links (hidden on mobile) -->
+        <ul class="hidden md:flex items-center space-x-8 lg:space-x-12 font-medium text-gray-700">
+            <li><a href="#" class="hover:text-blue-600">Home</a></li>
+            <li><a href="#" class="hover:text-blue-600">Services</a></li>
+            <li><a href="#" class="hover:text-blue-600">Pricing</a></li>
+            <li><a href="#" class="hover:text-blue-600">About</a></li>
+            <li><a href="#" class="hover:text-blue-600">Contact</a></li>
+        </ul>
+
+        <!-- Right: Search + Cart -->
+        <div class="flex items-center space-x-4">
+            <!-- Search bar (visible on mobile) -->
+            <div id="searchBar" class="relative hidden md:block">
+                <input type="text" placeholder="Search..."
+                    class="border rounded-xl px-4 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+            <!-- Search icon (tablet and up) -->
+            <button id="searchToggle" class="hidden md:block text-xl focus:outline-none">
+                🔍
+            </button>
+            <!-- Search bar (mobile) -->
+            <div class="md:hidden">
+                <input type="text" placeholder="Search..."
+                    class="border rounded-full px-3 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+            <!-- Cart icon -->
+            <button id="cartBtn" class="text-2xl relative focus:outline-none">
+                🛒
+            </button>
+            <button class="text-2xl relative focus:outline-none">
+                👤
+            </button>
+        </div>
+    </nav>
+
+    <!-- Left Slide Panel (Menu) -->
+    <div id="sidePanel" class="fixed top-0 left-0 w-64 h-full bg-white shadow-lg z-40 hidden">
+        <div class="p-4">
+            <button id="closeMenu" class="text-xl font-bold mb-4">✖</button>
+            <ul class="space-y-4 font-medium text-gray-700">
+                <li><a href="#" class="block hover:text-blue-600">Home</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Categories</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Offers</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Blogs</a></li>
+                <li><a href="#" class="block hover:text-blue-600">Contact</a></li>
+                <li><a href="#" class="block hover:text-blue-600"><button
+                            class="p-2 border border-gray-700 w-full hover:bg-gray-900 hover:text-gray-200">Sign
+                            In</button></a></li>
+
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Slide Panel (Cart) -->
+    <div id="cartPanel" class="fixed top-0 right-0 w-72 h-full bg-white shadow-lg z-40 hidden">
+        <div class="p-4">
+            <button id="closeCart" class="text-xl font-bold mb-4">✖</button>
+            <p class="text-gray-600">Your cart is empty.</p>
+        </div>
+    </div>
+
+
+    <!-- Product Section -->
+    <section class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Left: Image Gallery -->
+        <div>
+            <img id="mainImage" src="https://via.placeholder.com/500x500" alt="Product Image"
+                class="w-full rounded-2xl shadow-md object-cover">
+
+            <!-- Thumbnail Images -->
+            <div id="thumbnails" class="flex gap-3 mt-4">
+                <img src="https://via.placeholder.com/100" alt="thumb1"
+                    class="w-20 h-20 rounded-xl cursor-pointer border-2 border-transparent hover:border-gray-400 transition">
+                <img src="https://via.placeholder.com/100" alt="thumb2"
+                    class="w-20 h-20 rounded-xl cursor-pointer border-2 border-transparent hover:border-gray-400 transition">
+                <img src="https://via.placeholder.com/100" alt="thumb3"
+                    class="w-20 h-20 rounded-xl cursor-pointer border-2 border-transparent hover:border-gray-400 transition">
+            </div>
+        </div>
+
+        <!-- Right: Product Details -->
+        <div class="flex flex-col justify-center space-y-6">
+            <!-- Product Title -->
+            <div>
+                <h1 id="productTitle" class="text-3xl font-bold text-gray-900">Organic Cold Pressed Mustard Oil</h1>
+                <p id="productDesc" class="text-gray-600 mt-2">Pure, healthy, and chemical-free mustard oil extracted
+                    using traditional cold-pressed techniques.</p>
+            </div>
+
+            <!-- Features -->
+            <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center"><span class="text-green-500 mr-2">✔</span>Rich in natural antioxidants
+                </li>
+                <li class="flex items-center"><span class="text-green-500 mr-2">✔</span>Cold-pressed for nutrient
+                    retention</li>
+                <li class="flex items-center"><span class="text-green-500 mr-2">✔</span>Ideal for cooking and skincare
+                </li>
+            </ul>
+
+            <!-- Variants -->
+            <div>
+                <h2 class="text-lg font-semibold mb-3">Choose Variant</h2>
+                <div id="variantList" class="grid grid-cols-2 gap-3">
+                    <!-- Variant Cards -->
+                    <div data-variant='{"title":"500 ml","price":"₹150","oldPrice":"₹200","images":["https://via.placeholder.com/500x500/FFD700","https://via.placeholder.com/100/FFD700","https://via.placeholder.com/100/DAA520"]}'
+                        class="variant-card border rounded-xl p-3 cursor-pointer hover:shadow-md transition">
+                        <h3 class="font-semibold text-gray-800">500 ml</h3>
+                        <div class="text-gray-600">
+                            <span class="text-lg font-bold text-green-600">₹150</span>
+                            <span class="line-through text-sm text-gray-400 ml-1">₹200</span>
+                        </div>
+                    </div>
+
+                    <div data-variant='{"title":"1 Litre","price":"₹280","oldPrice":"₹350","images":["https://via.placeholder.com/500x500/ADD8E6","https://via.placeholder.com/100/ADD8E6","https://via.placeholder.com/100/87CEEB"]}'
+                        class="variant-card border rounded-xl p-3 cursor-pointer hover:shadow-md transition">
+                        <h3 class="font-semibold text-gray-800">1 Litre</h3>
+                        <div class="text-gray-600">
+                            <span class="text-lg font-bold text-green-600">₹280</span>
+                            <span class="line-through text-sm text-gray-400 ml-1">₹350</span>
+                        </div>
+                    </div>
+
+                    <div data-variant='{"title":"2 Litre","price":"₹540","oldPrice":"₹650","images":["https://via.placeholder.com/500x500/FFA07A","https://via.placeholder.com/100/FFA07A","https://via.placeholder.com/100/FF8C00"]}'
+                        class="variant-card border rounded-xl p-3 cursor-pointer hover:shadow-md transition">
+                        <h3 class="font-semibold text-gray-800">2 Litre</h3>
+                        <div class="text-gray-600">
+                            <span class="text-lg font-bold text-green-600">₹540</span>
+                            <span class="line-through text-sm text-gray-400 ml-1">₹650</span>
+                        </div>
+                    </div>
+
+                    <div data-variant='{"title":"5 Litre","price":"₹1200","oldPrice":"₹1400","images":["https://via.placeholder.com/500x500/98FB98","https://via.placeholder.com/100/98FB98","https://via.placeholder.com/100/90EE90"]}'
+                        class="variant-card border rounded-xl p-3 cursor-pointer hover:shadow-md transition">
+                        <h3 class="font-semibold text-gray-800">5 Litre</h3>
+                        <div class="text-gray-600">
+                            <span class="text-lg font-bold text-green-600">₹1200</span>
+                            <span class="line-through text-sm text-gray-400 ml-1">₹1400</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantity + Add to Cart -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center border rounded-xl overflow-hidden">
+                    <button id="decrement" class="px-3 py-2 text-lg font-bold">−</button>
+                    <input id="quantity" type="text" value="1" class="w-12 text-center border-x outline-none">
+                    <button id="increment" class="px-3 py-2 text-lg font-bold">+</button>
+                </div>
+                <button
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl font-semibold transition">Add
+                    to Cart</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-semibold text-center text-gray-800 mb-10">
+                Have Questions? We've Got Answers!
+            </h2>
+
+            <div class="space-y-4">
+                <!-- FAQ Item -->
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>What services does your cleaning company provide?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        We offer home, office, and commercial cleaning, along with deep sanitization, carpet, and
+                        glass
+                        cleaning services. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you bring your own cleaning supplies?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes, our team arrives fully equipped with all professional-grade cleaning tools and
+                        eco-friendly
+                        products. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>How can I schedule a cleaning appointment?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        You can easily book through our website or mobile app. Simply select your service, date, and
+                        time that fits you best. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Are your cleaners trained and background checked?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Absolutely. Every member of our team undergoes thorough background verification and
+                        professional
+                        cleaning training. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you offer recurring cleaning plans?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes! We provide flexible recurring plans (weekly, bi-weekly, monthly) at discounted rates
+                        for
+                        regular clients. <br> <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Ingredients Section -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">Ingredients</h2>
+
+        <!-- Ingredient Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white shadow-md rounded-2xl p-6 text-center hover:shadow-lg transition">
+                <div class="w-28 h-28 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/120" alt="Mustard Seeds"
+                        class="w-full h-full object-cover rounded-full border-4 border-yellow-400">
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Mustard Seeds</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Sourced from the finest farms, these seeds are rich in
+                    natural oils and essential nutrients for a pure, aromatic flavor.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white shadow-md rounded-2xl p-6 text-center hover:shadow-lg transition">
+                <div class="w-28 h-28 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/120/FFD700" alt="Sesame Seeds"
+                        class="w-full h-full object-cover rounded-full border-4 border-yellow-400">
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Sesame Seeds</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Adds a nutty aroma and enhances the oil’s texture,
+                    packed with antioxidants and good fats for heart health.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white shadow-md rounded-2xl p-6 text-center hover:shadow-lg transition">
+                <div class="w-28 h-28 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/120/FFA500" alt="Natural Extracts"
+                        class="w-full h-full object-cover rounded-full border-4 border-yellow-400">
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Natural Extracts</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Blended with natural extracts to retain freshness and
+                    enhance flavor without any artificial chemicals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Designed to Remove Everyday Stains Section -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">Designed to Remove Everyday Stains</h2>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition">
+                <div class="relative h-60">
+                    <img src="https://via.placeholder.com/400x400/FFD700" alt="Curry Stain"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 text-center bg-gray-50">
+                    <p class="text-gray-800 font-semibold">Curry Stains</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition">
+                <div class="relative h-60">
+                    <img src="https://via.placeholder.com/400x400/FFB6C1" alt="Tea Stain"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 text-center bg-gray-50">
+                    <p class="text-gray-800 font-semibold">Tea Stains</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition">
+                <div class="relative h-60">
+                    <img src="https://via.placeholder.com/400x400/D3D3D3" alt="Grease Stain"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 text-center bg-gray-50">
+                    <p class="text-gray-800 font-semibold">Grease Stains</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition">
+                <div class="relative h-60">
+                    <img src="https://via.placeholder.com/400x400/ADD8E6" alt="Ink Stain"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 text-center bg-gray-50">
+                    <p class="text-gray-800 font-semibold">Ink Stains</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Inside Section -->
+    <section class="max-w-5xl mx-auto px-6 py-12">
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">What’s Inside</h2>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-2xl shadow-md">
+            <table class="min-w-full bg-white border border-gray-200 rounded-2xl overflow-hidden">
+                <thead class="bg-yellow-100">
+                    <tr>
+                        <th class="py-4 px-6 text-left text-gray-800 font-semibold text-lg">What’s in there</th>
+                        <th class="py-4 px-6 text-left text-gray-800 font-semibold text-lg">Main Source</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-4 px-6 text-gray-700">Cold Pressed Mustard Oil</td>
+                        <td class="py-4 px-6 text-gray-600">Pure Mustard Seeds</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-4 px-6 text-gray-700">Natural Antioxidants</td>
+                        <td class="py-4 px-6 text-gray-600">Vitamin E from Seeds</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-4 px-6 text-gray-700">Rich Aroma & Flavor</td>
+                        <td class="py-4 px-6 text-gray-600">Essential Oils in Mustard</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-4 px-6 text-gray-700">Nutritional Elements</td>
+                        <td class="py-4 px-6 text-gray-600">Omega-3 Fatty Acids</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-4 px-6 text-gray-700">Preservative Free</td>
+                        <td class="py-4 px-6 text-gray-600">No Additives or Chemicals</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Safe for Every Type of Fabric Section -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">Safe for Every Type of Fabric</h2>
+
+        <!-- Fabric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <!-- Card 1 -->
+            <div class="bg-transparent border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                <div class="w-36 h-36 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/150/ADD8E6" alt="Cotton Fabric"
+                        class="w-full h-full object-cover rounded-full">
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800">Cotton</h3>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-transparent border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                <div class="w-36 h-36 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/150/FFE4C4" alt="Silk Fabric"
+                        class="w-full h-full object-cover rounded-full">
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800">Silk</h3>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-transparent border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                <div class="w-36 h-36 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/150/D3D3D3" alt="Wool Fabric"
+                        class="w-full h-full object-cover rounded-full">
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800">Wool</h3>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-transparent border border-gray-200 rounded-2xl p-6 hover:shadow-md transition">
+                <div class="w-36 h-36 mx-auto mb-4">
+                    <img src="https://via.placeholder.com/150/F5DEB3" alt="Synthetic Fabric"
+                        class="w-full h-full object-cover rounded-full">
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800">Synthetic</h3>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-semibold text-center text-gray-800 mb-10">
+                Have Questions? We've Got Answers!
+            </h2>
+
+            <div class="space-y-4">
+                <!-- FAQ Item -->
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>What services does your cleaning company provide?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        We offer home, office, and commercial cleaning, along with deep sanitization, carpet, and
+                        glass
+                        cleaning services. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you bring your own cleaning supplies?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes, our team arrives fully equipped with all professional-grade cleaning tools and
+                        eco-friendly
+                        products. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>How can I schedule a cleaning appointment?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        You can easily book through our website or mobile app. Simply select your service, date, and
+                        time that fits you best. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Are your cleaners trained and background checked?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Absolutely. Every member of our team undergoes thorough background verification and
+                        professional
+                        cleaning training. <br> <br>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button
+                        class="faq-toggle flex justify-between items-center w-full px-5 py-4 text-left font-medium text-gray-800 focus:outline-none">
+                        <span>Do you offer recurring cleaning plans?</span>
+                        <span class="text-2xl font-bold transition-transform duration-200">+</span>
+                    </button>
+                    <div
+                        class="faq-content px-5 text-gray-600 text-sm sm:text-base max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        Yes! We provide flexible recurring plans (weekly, bi-weekly, monthly) at discounted rates
+                        for
+                        regular clients. <br> <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Banner Section -->
+    <section class="py-10 bg-white">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12">
+
+            <!-- Left: Text -->
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 text-center md:text-left">
+                We are available on
+            </h2>
+
+            <!-- Right: Platform Logos -->
+            <div class="flex flex-wrap justify-center md:justify-end items-center gap-6">
+                <img src="" alt="Amazon"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Flipkart"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Swiggy"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="Zomato"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="" alt="JustDial"
+                    class="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110" />
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Platform Features Section -->
+    <section class="py-14 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-semibold text-center text-gray-800 mb-10">
+                Why Choose Us
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Feature Card 1 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Pan India Delivery" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Pan India Delivery</h3>
+                    <p class="text-gray-600 text-sm">
+                        We provide reliable delivery across all major cities and towns in India.
+                    </p>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Trusted Professionals" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Trusted Professionals</h3>
+                    <p class="text-gray-600 text-sm">
+                        Our team consists of trained and verified professionals ensuring quality service.
+                    </p>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="Affordable Pricing" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-600 text-sm">
+                        Enjoy top-notch cleaning services at budget-friendly rates without compromise.
+                    </p>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div
+                    class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2 text-center">
+                    <img src="" alt="24/7 Support" class="w-20 h-20 mx-auto rounded-full object-cover mb-4" />
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600 text-sm">
+                        Our support team is always available to assist you whenever you need help.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Logo / About -->
+            <div>
+                <h2 class="text-2xl font-bold text-white mb-4">CleanEase</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Your trusted partner for all professional cleaning needs — from homes to offices,
+                    we ensure a spotless environment every time.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Follow Us</h3>
+                <div class="flex flex-col space-x-5">
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f text-xl">Facebook</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl">Instagram</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl">Twitter</i>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <i class="fab fa-linkedin-in text-xl">Linked IN</i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Text -->
+        <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
+            © 2025 Copyright line. All rights reserved.
+        </div>
+    </footer>
+
+
+
+    <script src="script.js"></script>
+    <!-- JavaScript for Variants and Quantity -->
+    <script>
+        const mainImage = document.getElementById('mainImage');
+        const thumbnails = document.getElementById('thumbnails');
+        const title = document.getElementById('productTitle');
+        const desc = document.getElementById('productDesc');
+        const variantCards = document.querySelectorAll('.variant-card');
+
+        variantCards.forEach(card => {
+            card.addEventListener('click', () => {
+                variantCards.forEach(c => c.classList.remove('border-yellow-500', 'bg-yellow-50'));
+                card.classList.add('border-yellow-500', 'bg-yellow-50');
+
+                const data = JSON.parse(card.dataset.variant);
+                title.textContent = `Organic Cold Pressed Mustard Oil - ${data.title}`;
+                mainImage.src = data.images[0];
+
+                // Update thumbnails dynamically
+                thumbnails.innerHTML = data.images.slice(1).map(src =>
+                    `<img src="${src}" class="w-20 h-20 rounded-xl cursor-pointer border-2 border-transparent hover:border-gray-400 transition">`
+                ).join('');
+            });
+        });
+
+        // Quantity control
+        const qtyInput = document.getElementById('quantity');
+        document.getElementById('increment').onclick = () => qtyInput.value = +qtyInput.value + 1;
+        document.getElementById('decrement').onclick = () => qtyInput.value = Math.max(1, qtyInput.value - 1);
+    </script>
+</body>
+
+</html>

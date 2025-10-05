@@ -1,0 +1,56 @@
+/* Infinite horizontal scroll animation */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.scroll-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    background: #940ea8;
+    white-space: nowrap;
+}
+
+.scroll-content {
+    display: inline-flex;
+    animation: scroll 30s linear infinite;
+}
+
+/* Fade and slide in for panels */
+.slide-in-left {
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.3s ease forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
